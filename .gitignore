@@ -1,0 +1,6 @@
+node_modules/
+target-repo/
+packages/
+vendor/
+bun.lock
+package-lock.json

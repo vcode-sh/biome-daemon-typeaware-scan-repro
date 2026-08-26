@@ -1,0 +1,9 @@
+{
+  "formatter": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "complexity": { "useArrayFind": "error" }
+    }
+  }
+}

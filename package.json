@@ -1,0 +1,14 @@
+{
+  "name": "biome-daemon-typeaware-scan-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproduction for biomejs/biome#11520: the LSP daemon's TypeAware project scan never converges on a real-world workspaces monorepo",
+  "type": "module",
+  "scripts": {
+    "repro": "./repro.sh",
+    "control": "./repro.sh --control"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.10"
+  }
+}
