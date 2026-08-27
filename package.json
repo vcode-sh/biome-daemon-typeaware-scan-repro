@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "repro": "./repro.sh",
-    "control": "./repro.sh --control"
+    "control": "./repro.sh --control",
+    "sweep": "./repro.sh --sweep"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.10"

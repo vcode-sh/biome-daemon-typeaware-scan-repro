@@ -88,6 +88,27 @@ send({
 });
 setTimeout(() => send({ jsonrpc: "2.0", method: "initialized", params: {} }), 500);
 
+// Optional: simulate an editor emitting a burst of configuration-change
+// notifications (any settings change in VS Code triggers one), which makes
+// the session request a forced project rescan per notification.
+const spam = Number(process.env.REPRO_SPAM ?? 0);
+if (spam > 0) {
+  setTimeout(() => {
+    console.log(`sending ${spam} workspace/didChangeConfiguration notifications`);
+    for (let i = 0; i < spam; i++) {
+      setTimeout(
+        () =>
+          send({
+            jsonrpc: "2.0",
+            method: "workspace/didChangeConfiguration",
+            params: { settings: null },
+          }),
+        i * 200,
+      );
+    }
+  }, 5_000);
+}
+
 function findDaemonPid() {
   const out = execFileSync("ps", ["ax", "-o", "pid=,args="], { encoding: "utf8" });
   let fallback = null;
